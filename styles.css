@@ -1,1563 +1,1182 @@
-/* Общие стили */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@300;400;700&display=swap');
+/* ==========================================================
+   «Алтай горный тур» — стили (минимализм в духе Apple)
+   ========================================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --dark: #000000;
+  --dark-2: #161617;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-link: #0066cc;
+
+  --radius: 20px;
+  --radius-lg: 28px;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --header-h: 52px;
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
-    color: #333;
-    line-height: 1.6;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.011em;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+body.no-scroll { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
 
 h1, h2, h3, h4 {
-    font-family: 'Montserrat', sans-serif;
-    margin-bottom: 1rem;
+  margin: 0 0 0.4em;
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
-p {
-    margin-bottom: 1.5rem;
+p { margin: 0 0 1em; }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.container {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
 }
 
-ul {
-    list-style: none;
+/* ---------- Подзаголовок-«эйбро» ---------- */
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
 }
 
+.eyebrow-light { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Кнопки ---------- */
 .btn {
-    display: inline-block;
-    background-color: #FF6B35;
-    color: white;
-    padding: 12px 28px;
-    border-radius: 4px;
-    font-weight: 700;
-    transition: background-color 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border: 1.5px solid transparent;
+  border-radius: 980px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease),
+    border-color 0.3s var(--ease);
 }
 
-.btn:hover {
-    background-color: #E85A2A;
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+}
+.btn-ghost:hover { background: #fff; color: var(--ink); }
+
+.btn-lg { padding: 16px 34px; font-size: 1.06rem; }
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  color: #f5f5f7;
+  background: rgba(22, 22, 23, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: background 0.4s var(--ease);
 }
 
-/* Шапка сайта */
-header {
-    position: fixed;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 15px 0;
-    z-index: 1000;
-}
-
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
+.header-inner {
+  width: min(1120px, 100% - 48px);
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
 .logo {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #f5f5f7;
 }
 
-nav ul {
-    display: flex;
+.logo-mark { display: none; }
+
+.logo-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-nav ul li {
-    margin-left: 30px;
+.main-nav { margin-left: auto; }
+
+.main-nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-nav ul li a {
-    position: relative;
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.25s;
 }
 
-nav ul li a:after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: #FF6B35;
-    transition: width 0.3s;
+.main-nav a:hover,
+.main-nav a.active { opacity: 1; }
+
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 980px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s var(--ease);
 }
 
-nav ul li a:hover:after {
-    width: 100%;
+.header-phone:hover { background: var(--blue-hover); }
+.header-phone i { font-size: 0.72rem; }
+
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
 }
 
-/* Главный баннер */
-/* .hero {
-    height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/altay-hero-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    display: flex;
-    align-items: center;
-    text-align: center;
-}
-
-.hero-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-} */
-
-.hero {
-    position: relative;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: left;
-    padding-left: 50px;
-    color: white;
-    overflow: hidden;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5); /* Немного увеличил затемнение */
-    z-index: 0;
-}
-
-.hero-carousel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-
-.carousel-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-    z-index: -1;
-}
-
-.carousel-slide.active {
-    opacity: 1;
-    z-index: -1;
-}
-
-.hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.hero-content {
-    position: relative;
-    max-width: 800px;
-    padding: 20px;
-    border-radius: 10px;
-    color: white;
-    z-index: 1;
-}
-
-.hero h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.hero p {
-    font-size: 1.0rem;
-    margin-bottom: 2rem;
-}
-
-.wave-divider-overlay {
+.burger span {
   position: absolute;
-  bottom: 0px;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="%23f5f5f5" fill-opacity="1" d="M0,160 L120,240 L240,140 L360,260 L480,180 L600,280 L720,160 L840,220 L960,120 L1080,230 L1200,150 L1320,210 L1440,160 L1440,320 L0,320 Z"></path></svg>');
-  background-size: cover;
-  background-position: center;
-  z-index: 2;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  background: #f5f5f7;
+  transition: transform 0.35s var(--ease), opacity 0.2s, top 0.35s var(--ease);
+}
+
+.burger span:nth-child(1) { top: 17px; }
+.burger span:nth-child(2) { top: 22px; }
+.burger span:nth-child(3) { top: 27px; }
+
+.burger[aria-expanded="true"] span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  background: #000 url("images/altay-hero-bg.jpg") center / cover no-repeat;
 }
 
 .hero-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.6) 100%);
 }
 
 .hero-content {
-    position: relative;
-    max-width: 800px;
-    padding: 20px;
-    border-radius: 10px;
-    color: white;
-    z-index: 1;
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  padding-block: calc(var(--header-h) + 60px) 100px;
+}
+
+.hero .eyebrow {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
+  margin-bottom: 24px;
+  font-size: clamp(2.4rem, 6.4vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
-.hero p {
-    font-size: 1.0rem;
-    margin-bottom: 2rem;
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #9ad0ff, #e8f3ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Секция Откройте */
-.discover {
-    padding: 100px 0;
-    background-color: #222;
-    color: white;
+.hero-lead {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.discover-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    padding: 0 20px;
-    align-items: center;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
-.discover-text h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
+.scroll-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 50%;
+  width: 24px;
+  height: 40px;
+  margin-left: -12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
 }
 
-.discover-image img {
-    width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+.scroll-cue span {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fff;
+  animation: cue 1.8s infinite;
 }
 
-/* Волнистый разделитель */
-.wave-divider {
-    height: 150px;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="%23222222" fill-opacity="1" d="M0,160 L120,240 L240,140 L360,260 L480,180 L600,280 L720,160 L840,220 L960,120 L1080,230 L1200,150 L1320,210 L1440,160 L1440,0 L0,0 Z"></path></svg>');
-    background-color: #f5f5f5;
-    background-size: cover;
-    background-position: center;
+@keyframes cue {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
 }
 
-/* Секция Красота */
-.beauty {
-    padding: 50px 0 100px;
-    text-align: left;
-    background-color: #f5f5f5;
+/* ==========================================================
+   ABOUT
+   ========================================================== */
+.about {
+  padding-block: 140px;
+  background: var(--bg);
 }
 
-.beauty-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
 }
 
-.beauty h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
+.about h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  margin-bottom: 24px;
+}
+
+.about p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.about .btn { margin-top: 14px; }
+
+.about-media { position: relative; }
+
+.carousel {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.2s var(--ease), transform 6s linear;
+}
+
+.carousel-slide.active { opacity: 1; transform: scale(1); }
+
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: var(--ink);
+}
+
+.about-badge strong { font-size: 1.05rem; font-weight: 700; }
+.about-badge span { font-size: 0.88rem; color: var(--muted); }
+
+/* ==========================================================
+   TOURS
+   ========================================================== */
+.tours {
+  padding-block: 40px 140px;
+  background: var(--bg-alt);
+}
+
+.tour-group { padding-top: 100px; }
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  margin-bottom: 14px;
+}
+
+.section-head p:not(.eyebrow) {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .tours-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
+/* Одиночная карточка — широкая, во всю ширину */
+.tours-grid-wide { grid-template-columns: 1fr; }
+
 .tour-card {
-    background-color: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
 .tour-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  transform: scale(1.015);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
 }
 
-.tour-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-}
-
-.tour-card h3 {
-    padding: 20px 20px 0;
-    font-size: 1.5rem;
-}
-
-.tour-card p {
-    padding: 0 20px 20px;
-    font-size: 0.9rem;
-}
-
-/* Секция профессиональные туры */
-.professional-tours {
-    padding: 100px 0;
-    background-color: white;
-}
-
-.professional-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.professional-tours h2 {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.professional-tours p {
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto 50px;
-}
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 200px);
-    gap: 20px;
-}
-
-.gallery img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
-    transition: transform 0.3s;
-}
-
-.gallery img:hover {
-    transform: scale(1.05);
-}
-
-.wave-divider2 {
-    height: 150px;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="%23222222" fill-opacity="1" d="M0,160 L120,80 L240,180 L360,60 L480,140 L600,40 L720,160 L840,100 L960,200 L1080,90 L1200,170 L1320,110 L1440,160 L1440,320 L0,320 Z"></path></svg>');
-    background-color: #f9f9f9;
-    background-size: cover;
-    background-position: center;
-}
-
-/* Секция отзывы */
-.testimonials {
-    padding: 100px 0;
-    background-color: #f9f9f9;
-}
-
-.testimonial-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.testimonial {
-    background-color: white;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    text-align: center;
-}
-
-.testimonial p {
-    font-style: italic;
-    font-size: 1.1rem;
-}
-
-.testimonial .author {
-    font-weight: 700;
-    color: #FF6B35;
-}
-
-.slider-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 30px;
-}
-
-.prev-btn, .next-btn {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #555;
-}
-
-.dots {
-    display: flex;
-    margin: 0 20px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    background-color: #ddd;
-    border-radius: 50%;
-    margin: 0 5px;
-}
-
-.dot.active {
-    background-color: #FF6B35;
-}
-
-/* Секция карты */
-.map-section {
-    padding: 0px 0;
-}
-
-.map-container {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0 0px;
-    position: relative;
-}
-
-.map-placeholder {
-    height: 400px;
-    background-color: #eee;
-    border-radius: 8px;
-    background-image: url('images/map-placeholder.jpg');
-    background-size: cover;
-    background-position: center;
-}
-
-.location-info {
-    position: absolute;
-    bottom: 20px;
-    left: 40px;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-/* Секция изучайте */
-.explore {
-    padding: 100px 0;
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/altay-footer-bg.jpeg');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    text-align: center;
-}
-
-.explore-container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.explore h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-}
-
-/* Подвал */
-footer {
-    background-color: #222;
-    color: white;
-    padding: 70px 0 20px;
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 50px;
-    padding: 0 20px;
-}
-
-.footer-col h3 {
-    margin-bottom: 20px;
-    font-size: 1.5rem;
-}
-
-.social-links {
-    display: flex;
-}
-
-.social-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: #333;
-    border-radius: 50%;
-    margin-right: 10px;
-    transition: background-color 0.3s;
-}
-
-.social-links a:hover {
-    background-color: #FF6B35;
-}
-
-.copyright {
-    text-align: center;
-    margin-top: 50px;
-    padding-top: 20px;
-    border-top: 1px solid #444;
-}
-
-/* Медиа-запросы для адаптивности */
-@media (max-width: 1024px) {
-    .tours-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .discover-container {
-        grid-template-columns: 1fr;
-    }
-
-    .tours-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    /* Центрирование контента на мобильной версии */
-    .beauty {
-        text-align: center;
-    }
-
-    .beauty h2 {
-        text-align: center;
-        font-size: 2rem;
-    }
-
-    .beauty p {
-        text-align: center;
-        max-width: 600px;
-        margin: 0 auto 1.5rem;
-    }
-
-    .hero {
-        text-align: center;
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .hero-content {
-        text-align: center;
-        max-width: 100%;
-        margin: 0 auto;
-    }
-
-    .professional-tours h2,
-    .professional-tours p {
-        text-align: center;
-    }
-}
-
-@media (max-width: 480px) {
-    nav ul {
-        display: none; /* В реальном проекте здесь будет мобильное меню */
-    }
-
-    .hero h1 {
-        font-size: 2rem;
-    }
-
-    /* Дополнительное центрирование для малых экранов */
-    .beauty {
-        text-align: center;
-        padding: 30px 0 50px;
-    }
-
-    .beauty h2 {
-        text-align: center;
-        font-size: 1.8rem;
-        margin-bottom: 1rem;
-    }
-
-    .beauty p {
-        text-align: center;
-        max-width: 100%;
-        margin: 0 auto 1.5rem;
-        font-size: 0.95rem;
-        line-height: 1.5;
-    }
-
-    .hero {
-        text-align: center;
-        padding-left: 15px;
-        padding-right: 15px;
-        justify-content: center;
-    }
-
-    .hero-content {
-        text-align: center;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 15px;
-    }
-
-    .hero h1 {
-        font-size: 1.8rem;
-        text-align: center;
-    }
-
-    .hero p {
-        font-size: 0.9rem;
-        text-align: center;
-        margin: 0 auto 2rem;
-    }
-
-    .professional-tours h2 {
-        font-size: 2rem;
-        text-align: center;
-    }
-
-    .professional-tours p {
-        text-align: center;
-        font-size: 0.95rem;
-    }
-
-    .testimonials {
-        text-align: center;
-    }
-
-    .explore {
-        text-align: center;
-    }
-
-    .explore h2 {
-        font-size: 2rem;
-    }
-}
-
-/* Стили контейнера карты */
-#yandex-map {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    margin-bottom: 0px;
-}
-
-/* Стили для баллуна */
-.balloon {
-    padding: 5px;
-    font-family: 'Roboto', sans-serif;
-}
-
-.balloon h4 {
-    margin: 0 0 8px;
-    font-family: 'Montserrat', sans-serif;
-    color: #222;
-}
-
-.balloon p {
-    margin: 0 0 5px;
-    color: #666;
-}
-
-/* Стилизация внутренней части баллуна от Яндекс */
-.ymaps-2-1-79-balloon__content {
-    padding: 15px !important;
-}
-
-.ymaps-2-1-79-balloon__tail {
-    background: white !important;
-}
-
-/* Заголовок в баллуне */
-.ymaps-2-1-79-balloon__content-head {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: 8px;
-    font-size: 16px;
-}
-
-/* Тело баллуна */
-.ymaps-2-1-79-balloon__content-body {
-    color: #555;
-}
-
-/* Подвал баллуна */
-.ymaps-2-1-79-balloon__content-footer {
-    padding-top: 10px;
-    border-top: 1px solid #eee;
-    margin-top: 10px;
-}
-
-/* Ссылка в баллуне */
-.map-link {
-    display: inline-block;
-    color: #FF6B35;
-    font-weight: 700;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.map-link:hover {
-    color: #E85A2A;
-    text-decoration: underline;
-}
-
-/* Корректировка для мобильных устройств */
-@media (max-width: 768px) {
-    #yandex-map {
-        height: 300px;
-    }
-}
-
-/* Кастомный стиль для элементов управления */
-.ymaps-2-1-79-controls__control {
-    opacity: 0.8;
-    transition: opacity 0.3s;
-}
-
-.ymaps-2-1-79-controls__control:hover {
-    opacity: 1;
-}
-
-/* Стили для карточек туров */
-.tour-card {
-  position: relative;
-  cursor: pointer;
+.tour-media {
+  display: block;
+  aspect-ratio: 4 / 3.4;
   overflow: hidden;
 }
 
-.tour-card-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
+.tour-media img {
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+.tour-card:hover .tour-media img { transform: scale(1.05); }
+
+.tour-body {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 30px 30px;
+}
+
+.tour-tag {
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tour-body h3 {
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+}
+
+.tour-meta {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  gap: 6px 8px;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
-.tour-card:hover .tour-card-overlay {
-  opacity: 1;
+.tour-meta i { font-size: 0.8rem; color: var(--muted); }
+.tour-meta i:nth-of-type(2) { margin-left: 12px; }
+
+.tour-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--blue-link);
 }
 
-.tour-details-btn {
-  transform: translateY(20px);
-  transition: transform 0.3s ease;
+.tour-more i { font-size: 0.75rem; transition: transform 0.35s var(--ease); }
+.tour-card:hover .tour-more i { transform: translateX(5px); }
+
+/* Широкая карточка: фото слева, текст справа */
+.tours-grid-wide .tour-card { flex-direction: row; min-height: 380px; }
+.tours-grid-wide .tour-media { flex: 1.3; aspect-ratio: auto; }
+.tours-grid-wide .tour-body { flex: 1; justify-content: center; padding: 48px; }
+.tours-grid-wide .tour-body h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.tours-grid-wide .tour-more { margin-top: 12px; }
+
+/* ==========================================================
+   GALLERY
+   ========================================================== */
+.gallery-section {
+  padding-block: 140px;
+  background: var(--bg);
 }
 
-.tour-card:hover .tour-details-btn {
-  transform: translateY(0);
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;
+  gap: 12px;
 }
 
-/* Стили для модальных окон */
-.tour-modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
+.g-item {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--bg-alt);
+}
+
+.g-item.g-wide { grid-column: span 2; }
+.g-item.g-tall { grid-row: span 2; }
+
+.g-item img {
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
-  z-index: 2000;
-  overflow-y: auto;
-  padding: 20px 0;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
 }
+
+.g-item:hover img { transform: scale(1.05); }
+
+/* ==========================================================
+   TESTIMONIALS
+   ========================================================== */
+.testimonials {
+  padding-block: 140px;
+  background: var(--dark);
+  color: #f5f5f7;
+  text-align: center;
+}
+
+.testimonial-container {
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quote-mark {
+  height: 56px;
+  font-size: 6rem;
+  line-height: 0.9;
+  font-weight: 700;
+  color: #424245;
+}
+
+.testimonial-slider {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  margin-bottom: 28px;
+}
+
+.testimonial-slide { display: none; animation: fadeUp 0.8s var(--ease); }
+.testimonial-slide.is-active { display: block; }
+
+.testimonial-slide p {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: #f5f5f7;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.slider-controls { display: flex; align-items: center; gap: 22px; }
+
+.prev-btn,
+.next-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #1d1d1f;
+  color: #f5f5f7;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+
+.prev-btn:hover,
+.next-btn:hover { background: #333336; }
+
+.dots { display: flex; gap: 8px; }
+
+.dots .dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 980px;
+  background: #424245;
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+
+.dots .dot.active { width: 26px; background: #f5f5f7; }
+
+/* ==========================================================
+   CONTACTS
+   ========================================================== */
+.contacts {
+  padding-block: 140px;
+  background: var(--bg-alt);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.location-info h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
+
+.location-address {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.location-address i { color: var(--blue); }
+
+.location-note,
+.location-phone { color: var(--muted); }
+
+.location-phone { margin-bottom: 28px; }
+
+.phone-link {
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--blue-link);
+}
+
+.phone-link:hover { text-decoration: underline; }
+
+.map-frame {
+  height: 460px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e8e8ed;
+}
+
+.map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+/* ==========================================================
+   CTA
+   ========================================================== */
+.explore {
+  position: relative;
+  padding-block: 180px;
+  text-align: center;
+  color: #fff;
+  background: #000 url("images/altay-footer-bg.jpeg") center / cover no-repeat;
+}
+
+.explore-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.explore-container { position: relative; z-index: 1; max-width: 800px; }
+
+.explore h2 {
+  color: #fff;
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+  letter-spacing: -0.04em;
+}
+
+.explore p {
+  margin-bottom: 36px;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer {
+  background: var(--bg-alt);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  padding-block: 64px 40px;
+}
+
+.logo-footer { margin-bottom: 16px; color: var(--ink); }
+.logo-footer .logo-text { font-size: 1.1rem; }
+
+.site-footer h3 {
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.footer-about p { max-width: 44ch; }
+.footer-about h3 { display: none; }
+
+.site-footer .phone-link {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.site-footer .phone-link:hover { color: var(--blue-link); }
+
+.social-links { display: flex; gap: 10px; }
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e8e8ed;
+  color: var(--ink);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.social-links a:hover { background: var(--blue); color: #fff; }
+
+.copyright {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+
+.copyright p { margin: 0; }
+
+/* Плавающая кнопка звонка (мобильные) */
+.fab-call {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.15rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.4);
+}
+
+/* ==========================================================
+   MODALS
+   ========================================================== */
+.tour-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  overflow-y: auto;
+}
+
+.tour-modal.open { display: flex; animation: fade 0.3s ease; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-content {
   position: relative;
-  background-color: white;
-  margin: 5% auto;
-  width: 80%;
-  max-width: 1000px;
-  border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  animation: modalFadeIn 0.4s;
+  width: min(1080px, 100%);
+  margin: auto;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+  animation: pop 0.5s var(--ease);
 }
 
-@keyframes modalFadeIn {
-  from {opacity: 0; transform: translateY(-50px);}
-  to {opacity: 1; transform: translateY(0);}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
 
 .close-modal {
   position: absolute;
-  top: 0px;
-  right: 20px;
-  font-size: 0px;
-  font-weight: bold;
-  color: #555;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(60, 60, 67, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
   cursor: pointer;
-  transition: color 0.3s;
-  z-index: 10;
+  transition: background 0.3s var(--ease);
 }
 
-.close-modal:hover {
-  color: #FF6B35;
+.close-modal:hover { background: rgba(60, 60, 67, 0.85); }
+
+.modal-body { display: grid; grid-template-columns: 1.1fr 1fr; }
+
+.modal-image-slider {
+  position: relative;
+  min-height: 580px;
+  background: var(--bg-alt);
 }
 
-.modal-header {
-  padding: 20px 30px;
-  background-color: #222;
-  color: white;
-  border-radius: 8px 8px 0 0;
+.slider-wrapper { position: absolute; inset: 0; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
 }
 
-.modal-header h2 {
-  margin: 0;
-  font-size: 2rem;
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.slider-nav button {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
 }
 
-.modal-body {
-  padding: 0;
+.slider-nav button:hover { background: #fff; }
+
+.prev-slide { left: 16px; }
+.next-slide { right: 16px; }
+
+.slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 3;
   display: flex;
-  flex-direction: row;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 980px;
+  background: rgba(60, 60, 67, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateX(-50%);
 }
 
-.modal-image {
-  flex: 1;
+.slider-dots:empty { display: none; }
+
+.slider-dots .dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-.modal-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0 0 0 8px;
-}
+.slider-dots .dot.active { background: #fff; }
 
 .modal-details {
-  flex: 1;
-  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 48px;
 }
 
-.modal-details h3 {
-  font-size: 1.5rem;
-  margin-bottom: 20px;
-  color: #333;
+.modal-details h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.modal-details > p { font-size: 1rem; color: var(--muted); }
+
+.check-list {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.check-list li { position: relative; padding: 3px 0 3px 26px; }
+
+.check-list li::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 5px;
+  font-size: 0.75rem;
+  color: var(--blue);
+}
+
+.tour-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 8px 0 30px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--line);
 }
 
 .tour-feature {
   display: flex;
-  margin-bottom: 20px;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--bg-alt);
 }
 
-.tour-feature i {
-  font-size: 24px;
-  margin-right: 15px;
-  color: #FF6B35;
-  margin-top: 5px;
-}
+.tour-feature i { font-size: 0.9rem; color: var(--blue); margin-bottom: 4px; }
 
-.feature-details h4 {
-  margin: 0 0 5px;
-  font-size: 1.1rem;
-  color: #444;
-}
-
-.feature-details p {
+.tour-feature h4 {
   margin: 0;
-  color: #666;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 
-.modal-details .btn {
-  margin-top: 20px;
+.tour-feature p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
-/* Адаптивные стили для модальных окон */
-@media (max-width: 992px) {
-  .modal-body {
-    flex-direction: column;
-  }
+.modal-details .btn { align-self: flex-start; }
 
-  .modal-image {
-    height: 300px;
-  }
-
-  .modal-image img {
-    border-radius: 0;
-  }
-
-  .modal-details {
-    text-align: center;
-  }
-
-  .modal-details h3 {
-    text-align: center;
-  }
-
-  .modal-details p {
-    text-align: center;
-  }
-}
-
-@media (max-width: 576px) {
-  .modal-content {
-    width: 95%;
-    margin: 10% auto;
-  }
-
-  .modal-image {
-    height: 200px;
-  }
-
-  .tour-feature i {
-    font-size: 20px;
-  }
-
-  .feature-details h4 {
-    font-size: 1rem;
-  }
-
-  .modal-details {
-    text-align: center;
-  }
-
-  .modal-details h3 {
-    text-align: center;
-  }
-
-  .modal-details p {
-    text-align: center;
-  }
-
-  .tour-feature {
-    text-align: center;
-    justify-content: center;
-  }
-}
-
-.phone-link {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s ease;
-  display: inline-block;
-  position: relative;
-}
-
-.phone-link:hover {
-  color: #FF6B35;
-}
-
-/* Добавляем красивое подчеркивание при наведении */
-.phone-link::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 1px;
-  bottom: 0;
-  left: 0;
-  background-color: #FF6B35;
-  transition: width 0.3s ease;
-}
-
-.phone-link:hover::after {
-  width: 100%;
-}
-
-/* Добавляем иконку телефона */
-.phone-link::before {
-  content: "\f095"; /* Иконка телефона из Font Awesome */
-  font-family: "Font Awesome 5 Free";
-  font-weight: 900;
-  margin-right: 5px;
-  color: #FF6B35;
-}
-
-/* Стили для футера */
-.footer-col .phone-link {
-  display: block;
-  margin-bottom: 5px;
-  color: #ddd;
-}
-
-.footer-col .phone-link:hover {
-  color: white;
-}
-
-/* Стили для телефонов в информации о локации */
-.location-info .phone-link {
-  font-weight: 700;
-}
-
-/* Стили для карусели в модальных окнах */
-.modal-carousel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.modal-carousel .carousel-slide {
+/* ==========================================================
+   LIGHTBOX
+   ========================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
   display: none;
-  width: 100%;
-  height: 100%;
-}
-
-.modal-carousel .carousel-slide:first-child {
-  display: block;
-}
-
-.modal-carousel .carousel-slide.active {
-  display: block;
-}
-
-.modal-carousel .carousel-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.carousel-controls {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 10px;
-  pointer-events: none;
-}
-
-.carousel-prev,
-.carousel-next {
-  background: rgba(255, 255, 255, 0.8);
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  cursor: pointer;
-  pointer-events: all;
-  transition: all 0.3s ease;
-  display: flex;
   align-items: center;
   justify-content: center;
+  padding: 40px 80px;
+  background: rgba(0, 0, 0, 0.92);
 }
 
-.carousel-prev:hover,
-.carousel-next:hover {
-  background: rgba(255, 255, 255, 1);
-  transform: scale(1.1);
-}
+.lightbox.open { display: flex; animation: fade 0.25s ease; }
 
-.carousel-dots {
-  position: absolute;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-}
-
-.carousel-dots .dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.carousel-dots .dot.active {
-  background: #FF6B35;
-  transform: scale(1.2);
-}
-
-.carousel-dots .dot:hover {
-  background: rgba(255, 255, 255, 0.8);
-}
-
-/* Слайдер в модальном окне */
-.modal-image-slider {
-  flex: 1;
-  position: relative;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.slider-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 500px;
-}
-
-.slider-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 0 0 0 8px;
-  background-color: #f0f0f0;
-}
-
-.slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
-  z-index: 1;
-}
-
-.slide.active {
-  opacity: 1;
-  visibility: visible;
-  z-index: 2;
-}
-
-.slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  border-radius: 0;
+.lightbox img {
   max-width: 100%;
-  flex-shrink: 0;
-  background-color: #f0f0f0;
+  max-height: 100%;
+  border-radius: 14px;
+  object-fit: contain;
 }
 
-.slider-nav {
+.lightbox button {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 10px;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.prev-slide, .next-slide {
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  border: none;
-  font-size: 24px;
-  padding: 10px 15px;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border: 0;
   border-radius: 50%;
-  transition: background 0.3s ease;
-  pointer-events: all;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.prev-slide:hover, .next-slide:hover {
-  background: rgba(0, 0, 0, 0.8);
-}
-
-.slider-dots {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  z-index: 10;
-}
-
-.slider-dots .dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
   cursor: pointer;
-  transition: background 0.3s ease;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
+  transition: background 0.3s;
 }
 
-.slider-dots .dot.active {
-  background: #FF6B35;
+.lightbox button:hover { background: rgba(255, 255, 255, 0.28); }
+
+.lb-close { top: 20px; right: 20px; }
+.lb-prev { left: 20px; top: 50%; margin-top: -22px; padding-bottom: 3px; }
+.lb-next { right: 20px; top: 50%; margin-top: -22px; padding-bottom: 3px; }
+
+/* ==========================================================
+   REVEAL
+   ========================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--d, 0s);
 }
 
-.slider-dots .dot:hover {
-  background: rgba(255, 255, 255, 0.8);
+.js .reveal.in { opacity: 1; transform: none; }
+
+.js .tour-card.reveal.in {
+  transition: opacity 1s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  transition-delay: var(--d, 0s), 0s, 0s;
 }
 
-/* Адаптивные стили для слайдера */
-@media (max-width: 992px) {
-  .slider-wrapper {
-    border-radius: 0;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
-  .slider-container {
-    min-height: 400px;
-  }
-
-  .modal-image-slider {
-    flex: 1;
-  }
-
-  .prev-slide, .next-slide {
-    width: 45px;
-    height: 45px;
-    font-size: 20px;
-  }
-
-  .slide img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    min-height: 400px !important;
-  }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
-@media (max-width: 768px) {
-  .slider-container {
-    min-height: 370px;
-  }
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width: 1000px) {
+  .tours-grid { grid-template-columns: repeat(2, 1fr); }
+  .tours-grid-wide { grid-template-columns: 1fr; }
 
-  .modal-content {
-    width: 90%;
-    margin: 5% auto;
-  }
+  .about-grid { gap: 48px; }
 
-  .modal-header {
-    padding: 15px 20px;
-  }
-
-  .modal-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .modal-details {
-    padding: 20px;
-    text-align: center;
-  }
-
-  .prev-slide, .next-slide {
-    width: 45px;
-    height: 45px;
-    font-size: 20px;
-    background: rgba(0, 0, 0, 0.6);
-    border-radius: 50%;
-  }
-
-  .prev-slide:hover, .next-slide:hover {
-    background: rgba(0, 0, 0, 0.8);
-  }
-
-  .slider-dots {
-    bottom: 15px;
-    gap: 8px;
-  }
-
-  .slider-dots .dot {
-    width: 12px;
-    height: 12px;
-  }
-
-  .slider-dots .dot:hover {
-    background: rgba(255, 255, 255, 0.9);
-  }
-
-  .slide img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    min-height: 370px !important;
-    max-width: none !important;
-  }
-
-  .slider-wrapper {
-    background-color: #f0f0f0;
-    position: relative;
-    overflow: hidden;
-    min-height: 370px;
-  }
+  .modal-body { grid-template-columns: 1fr; }
+  .modal-image-slider { min-height: 0; aspect-ratio: 16 / 10; }
+  .modal-details { padding: 36px 32px 40px; }
 }
 
-@media (max-width: 576px) {
-  .slider-container {
-    min-height: 350px;
-  }
+@media (max-width: 800px) {
+  :root { --header-h: 48px; }
+  body { font-size: 16px; }
 
-  .modal-content {
-    width: 95%;
-    margin: 5% auto;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
+  .burger { display: block; }
+  .header-phone { display: none; }
 
-  .modal-header {
-    padding: 10px 15px;
-  }
-
-  .modal-header h2 {
-    font-size: 1.3rem;
-  }
-
-  .modal-details {
-    padding: 15px;
-    text-align: center;
-  }
-
-  .modal-details h3 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    text-align: center;
-  }
-
-  .modal-details p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  .prev-slide, .next-slide {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    padding: 8px;
-    background: rgba(0, 0, 0, 0.7);
-    border-radius: 50%;
-  }
-
-  .prev-slide:hover, .next-slide:hover {
-    background: rgba(0, 0, 0, 0.9);
-  }
-
-  .slider-nav {
-    padding: 0 5px;
-  }
-
-  .slider-dots {
-    bottom: 10px;
-    gap: 6px;
-  }
-
-  .slider-dots .dot {
-    width: 10px;
-    height: 10px;
-  }
-
-  .tour-feature {
-    margin-bottom: 15px;
-  }
-
-  .tour-feature i {
-    font-size: 18px;
-    margin-right: 10px;
-  }
-
-  .feature-details h4 {
-    font-size: 1rem;
-    margin-bottom: 5px;
-  }
-
-  .feature-details p {
-    font-size: 0.85rem;
-  }
-
-  .slide img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    border-radius: 0 !important;
-    max-width: none !important;
-    min-height: 350px !important;
-  }
-
-  .slider-wrapper {
-    background-color: #f0f0f0;
-    position: relative;
-    overflow: hidden;
-  }
-}
-
-/* Дополнительные стили для очень маленьких экранов */
-@media (max-width: 360px) {
-  .slider-container {
-    min-height: 280px;
-  }
-
-  .modal-content {
-    width: 100%;
+  .main-nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
     margin: 0;
+    padding: 8px 24px 24px;
+    background: rgba(22, 22, 23, 0.96);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
   }
 
-  .tour-modal {
-    padding: 10px 0;
+  .main-nav.open { opacity: 1; visibility: visible; transform: none; }
+
+  .main-nav ul { flex-direction: column; gap: 0; }
+  .main-nav a {
+    padding: 14px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    opacity: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .prev-slide, .next-slide {
-    width: 35px;
-    height: 35px;
-    font-size: 14px;
-  }
+  .fab-call { display: grid; }
 
-  .modal-header {
-    padding: 10px 15px;
-  }
+  .about,
+  .gallery-section,
+  .testimonials,
+  .contacts { padding-block: 90px; }
 
-  .modal-header h2 {
-    font-size: 1rem;
-  }
+  .about-grid { grid-template-columns: 1fr; }
+  .carousel { max-width: 560px; margin-inline: auto; }
 
-  .modal-details {
-    text-align: center;
-  }
+  .tour-group { padding-top: 70px; }
+  .section-head { margin-bottom: 40px; }
 
-  .modal-details h3 {
-    text-align: center;
-  }
+  .tours-grid-wide .tour-card { flex-direction: column; min-height: 0; }
+  .tours-grid-wide .tour-media { aspect-ratio: 4 / 3.2; flex: none; }
+  .tours-grid-wide .tour-body { padding: 28px 30px 30px; }
 
-  .modal-details p {
-    text-align: center;
-  }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
 
-  .slide img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    border-radius: 0 !important;
-    min-height: 280px !important;
-    max-width: none !important;
-  }
+  .contacts-grid { grid-template-columns: 1fr; gap: 40px; }
+  .map-frame { height: 340px; }
 
-  .slider-wrapper {
-    background-color: #f0f0f0;
-    position: relative;
-    overflow: hidden;
-    min-height: 280px;
-  }
+  .explore { padding-block: 120px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; padding-block: 48px 28px; }
 }
 
-@media (max-width: 480px) {
-  .slider-container {
-    min-height: 320px;
-  }
+@media (max-width: 600px) {
+  .container,
+  .header-inner { width: calc(100% - 32px); }
 
-  .modal-content {
-    width: 98%;
-    margin: 2% auto;
-  }
+  .hero-content { padding-bottom: 90px; }
+  .hero-actions .btn { flex: 1 1 100%; }
 
-  .modal-header {
-    padding: 8px 12px;
-  }
+  .tours-grid { grid-template-columns: 1fr; }
+  .tour-body { padding: 24px 24px 26px; }
 
-  .modal-header h2 {
-    font-size: 1.1rem;
-  }
+  .gallery { grid-auto-rows: 140px; gap: 8px; }
 
-  .modal-details {
-    padding: 12px;
-    text-align: center;
-  }
+  .quote-mark { font-size: 5rem; height: 44px; }
 
-  .modal-details h3 {
-    font-size: 1.1rem;
-    margin-bottom: 12px;
-    text-align: center;
-  }
+  .tour-modal { padding: 0; align-items: flex-end; }
+  .modal-content { border-radius: 24px 24px 0 0; margin: auto 0 0; }
+  .modal-details { padding: 28px 22px 32px; }
+  .tour-facts { grid-template-columns: 1fr; }
+  .modal-details .btn { align-self: stretch; }
 
-  .prev-slide, .next-slide {
-    width: 35px;
-    height: 35px;
-    font-size: 16px;
-    background: rgba(0, 0, 0, 0.7);
-  }
-
-  .slider-dots .dot {
-    width: 8px;
-    height: 8px;
-  }
-
-  .close-modal {
-    font-size: 24px;
-    padding: 5px;
-  }
-
-  .slide img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    display: block !important;
-    border-radius: 0 !important;
-    min-height: 320px !important;
-    max-width: none !important;
-  }
-
-  .slider-wrapper {
-    background-color: #f0f0f0;
-    position: relative;
-    overflow: hidden;
-    min-height: 320px;
-  }
+  .lightbox { padding: 64px 12px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 }
